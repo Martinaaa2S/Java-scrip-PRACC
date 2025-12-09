@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soriano - JavaScript Practice</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <header id="pageHeader">
+        <h1>Heyo, check out my cool header😋</h1>
+    </header>
+
+    <section>
+        <button onclick="highlightHeader()">Highlight header</button>
+        <button onclick="highlightFooter()">Highlight footer</button>
+        <button onclick="clearHighlight()">Clear highlight</button>
+
+        <div class="daybutton">
+        <button onclick="showDay()">Click me to display the day of the week</button>
+        </div>
+        <p id="dayText"></p>
+
+        <input type="number" id="num1" placeholder="Enter first number">
+        <input type="number" id="num2" placeholder="Enter second number">
+        <button onclick="getSum()">Get sum</button>
+
+        <p id="sumOutput"></p>
+    </section>
+
+    <footer id="pageFooter">
+        <h3>Martina's foot🫰</h3>
+    </footer>
+
+    <script>
+        function highlightHeader() {
+            document.getElementById("pageHeader").style.backgroundColor = "rgb(225, 19, 19)";
+        }
+
+        function highlightFooter() {
+            document.getElementById("pageFooter").style.backgroundColor = "rgb(7, 218, 35)";
+        }
+
+        function clearHighlight() {
+            document.getElementById("pageHeader").style.backgroundColor = "rgb(99, 99, 252)";
+            document.getElementById("pageFooter").style.backgroundColor = "rgb(255, 99, 125)";
+        }
+
+        const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        
+        function showDay() {
+            const today = new Date().getDay();
+            document.getElementById("dayText").innerHTML = "Today is a " + days[today] + "!";
+        }
+
+        function getSum() {
+            let a = Number(document.getElementById("num1").value);
+            let b = Number(document.getElementById("num2").value);
+            let sum = a + b;
+
+            document.getElementById("sumOutput").innerHTML =
+                "The sum of " + a + " and " + b + " is " + sum + ".";
+        }
+    </script>
+
+</body>
+</html>
